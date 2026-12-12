@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitmat: where bits match</title>
+  <meta name="description" content="Bitmat is a home for open-source software projects, built in Switzerland.">
+  <meta property="og:title" content="Bitmat">
+  <meta property="og:description" content="Where bits match. Open-source software, built in Switzerland.">
+  <meta property="og:url" content="https://bitmat.ch/">
+  <meta name="theme-color" content="#0c0e11">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0c0e11;
+      --surface: #14171c;
+      --line: #23272e;
+      --text: #e8eaed;
+      --muted: #8b929c;
+      --accent: #4cc2ff;
+      --bit-off: #1b1f25;
+      --bit-noise: #2b3a46;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --line: #e3e6ea;
+        --text: #15181d;
+        --muted: #5d6570;
+        --accent: #0a84c6;
+        --bit-off: #e9ecf0;
+        --bit-noise: #c4d6e3;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px; padding-bottom: 28px;
+    }
+    .wordmark { font: 600 18px var(--mono); color: var(--text); letter-spacing: -0.01em; }
+    .wordmark span { color: var(--muted); font-weight: 400; }
+    .wordmark:hover { text-decoration: none; }
+    nav a { color: var(--muted); font-size: 15px; margin-left: 22px; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding-top: 56px; padding-bottom: 72px; }
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      gap: clamp(2px, 0.6vw, 5px);
+      width: 100%;
+      max-width: 620px;
+      margin-bottom: 48px;
+    }
+    .bit {
+      aspect-ratio: 1;
+      border-radius: 22%;
+      background: var(--bit-off);
+      transition: background-color .35s ease, transform .35s ease;
+    }
+    .bit.noise { background: var(--bit-noise); }
+    .bit.on { background: var(--accent); }
+    h1 {
+      font: 600 clamp(34px, 6vw, 52px)/1.1 var(--sans);
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+    }
+    .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 34em; margin: 0; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font: 500 13px var(--mono);
+      text-transform: uppercase; letter-spacing: .12em;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      color: var(--muted);
+    }
+    .empty strong { color: var(--text); font-weight: 600; }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: var(--text);
+      transition: border-color .2s ease;
+    }
+    .link:hover { border-color: var(--accent); text-decoration: none; }
+    .link b { display: block; font-weight: 600; margin-bottom: 2px; }
+    .link code { font: 14px var(--mono); color: var(--muted); }
+
+    footer { margin-top: auto; border-top: 1px solid var(--line); }
+    footer .wrap {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-top: 24px; padding-bottom: 32px;
+      color: var(--muted); font-size: 14px;
+    }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 520px) {
+      nav a { margin-left: 16px; }
+      .hero { padding-top: 32px; padding-bottom: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="wordmark" href="/">bitmat<span>.ch</span></a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/bitmat-ch">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="matrix" id="matrix" aria-hidden="true"></div>
+      <h1>Where bits match.</h1>
+      <p class="lead">Bitmat is a home for open-source software projects, built in Switzerland.
+        Small tools, made with care, and developed in the open.</p>
+    </div>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="empty">
+          <strong>The first projects are on their way.</strong><br>
+          Follow along on <a href="https://github.com/bitmat-ch">GitHub</a> to see them as they land.
+        </div>
+      </div>
+    </section>
+
+    <section id="elsewhere">
+      <div class="wrap">
+        <h2>Find Bitmat</h2>
+        <div class="links">
+          <a class="link" href="https://github.com/bitmat-ch">
+            <b>GitHub</b><code>github.com/bitmat-ch</code>
+          </a>
+          <a class="link" href="https://www.npmjs.com/org/bitmat">
+            <b>npm</b><code>@bitmat</code>
+          </a>
+          <a class="link" href="https://github.com/bitmat-ch/.github/blob/main/SECURITY.md">
+            <b>Security</b><code>Report a vulnerability</code>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Bitmat</span>
+      <span>bits + matrices = <a href="/">bitmat.ch</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 6-row pixel glyphs (2-row ascender + 4-row x-height), '1' = lit bit
+      var glyphs = {
+        b: ["100", "100", "111", "101", "101", "111"],
+        i: ["1", "0", "1", "1", "1", "1"],
+        t: ["010", "010", "111", "010", "010", "011"],
+        m: ["00000", "00000", "11110", "10101", "10101", "10101"],
+        a: ["000", "000", "011", "101", "101", "011"]
+      };
+      var word = "bitmat", pad = 2, H = 6, rows = H + pad * 2;
+
+      // Build the target pattern for the word
+      var target = [];
+      for (var r = 0; r < H; r++) target.push([]);
+      word.split("").forEach(function (ch, idx) {
+        var g = glyphs[ch];
+        for (var r = 0; r < H; r++) {
+          for (var c = 0; c < g[r].length; c++) target[r].push(g[r][c] === "1");
+          if (idx < word.length - 1) target[r].push(false);
+        }
+      });
+      var cols = target[0].length + pad * 2;
+
+      var el = document.getElementById("matrix");
+      el.style.setProperty("--cols", cols);
+      var cells = [], lit = [];
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var d = document.createElement("div");
+          d.className = "bit";
+          el.appendChild(d);
+          cells.push(d);
+          var ty = y - pad, tx = x - pad;
+          lit.push(ty >= 0 && ty < H && tx >= 0 && tx < target[0].length && target[ty][tx]);
+        }
+      }
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function settle() { cells.forEach(function (c, i) { c.className = lit[i] ? "bit on" : "bit"; }); }
+      if (reduce) { settle(); return; }
+
+      // Start as noise, then let each bit "match" into place
+      cells.forEach(function (c) { if (Math.random() < 0.35) c.className = "bit noise"; });
+      cells.forEach(function (c, i) {
+        var x = i % cols;
+        setTimeout(function () { c.className = lit[i] ? "bit on" : "bit"; },
+          250 + x * 45 + Math.random() * 260);
+      });
+
+      // Afterwards, an occasional background bit flickers
+      setTimeout(function () {
+        setInterval(function () {
+          var i = Math.floor(Math.random() * cells.length);
+          if (lit[i]) return;
+          cells[i].className = "bit noise";
+          setTimeout(function () { cells[i].className = "bit"; }, 900);
+        }, 700);
+      }, 2200);
+    })();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
