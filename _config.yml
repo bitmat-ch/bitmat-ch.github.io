@@ -1,0 +1,4 @@
+# The page is built by GitHub Pages with Jekyll.
+# Texts live in _data/i18n/<lang>.yml; the markup in _layouts/home.html.
+exclude:
+  - README.md
