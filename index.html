@@ -10,6 +10,8 @@
   <meta property="og:url" content="https://bitmat.ch/">
   <meta name="theme-color" content="#0c0e11">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     :root {
       --bg: #0c0e11;
@@ -20,6 +22,7 @@
       --accent: #4cc2ff;
       --bit-off: #1b1f25;
       --bit-noise: #2b3a46;
+      --logo-grey: #aeb5bf;
       --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -33,6 +36,7 @@
         --accent: #0a84c6;
         --bit-off: #e9ecf0;
         --bit-noise: #c4d6e3;
+        --logo-grey: #5d6570;
       }
     }
     * { box-sizing: border-box; }
@@ -55,7 +59,10 @@
       display: flex; align-items: center; justify-content: space-between;
       padding-top: 28px; padding-bottom: 28px;
     }
-    .wordmark { font: 600 18px var(--mono); color: var(--text); letter-spacing: -0.01em; }
+    .wordmark { display: inline-flex; align-items: center; gap: 12px; font: 600 18px var(--mono); color: var(--text); letter-spacing: -0.01em; }
+    .wordmark svg { display: block; }
+    .logo-grey { fill: var(--logo-grey); }
+    .logo-accent { fill: var(--accent); }
     .wordmark span { color: var(--muted); font-weight: 400; }
     .wordmark:hover { text-decoration: none; }
     nav a { color: var(--muted); font-size: 15px; margin-left: 22px; }
@@ -77,7 +84,8 @@
       transition: background-color .35s ease, transform .35s ease;
     }
     .bit.noise { background: var(--bit-noise); }
-    .bit.on { background: var(--accent); }
+    .bit.on { background: var(--text); }
+    .bit.dot { background: var(--accent); }
     h1 {
       font: 600 clamp(34px, 6vw, 52px)/1.1 var(--sans);
       letter-spacing: -0.025em;
@@ -100,6 +108,16 @@
       color: var(--muted);
     }
     .empty strong { color: var(--text); font-weight: 600; }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 26px;
+    }
+    .project h3 { margin: 0 0 6px; font: 600 20px var(--mono); letter-spacing: -0.01em; }
+    .project p { margin: 0 0 14px; color: var(--muted); }
+    .project .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+    .project .tags { font: 13px var(--mono); color: var(--muted); }
     .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .link {
       display: block;
@@ -134,7 +152,13 @@
 <body>
   <header>
     <div class="wrap">
-      <a class="wordmark" href="/">bitmat<span>.ch</span></a>
+      <a class="wordmark" href="/" aria-label="Bitmat home">
+        <svg viewBox="0 0 24 34" width="24" height="34" aria-hidden="true">
+          <g class="logo-accent"><rect x="0" y="0" width="4" height="4" rx="0.75"/></g>
+          <g class="logo-grey"><rect x="0" y="5" width="4" height="4" rx="0.75"/><rect x="0" y="10" width="4" height="4" rx="0.75"/><rect x="5" y="10" width="4" height="4" rx="0.75"/><rect x="10" y="10" width="4" height="4" rx="0.75"/><rect x="15" y="10" width="4" height="4" rx="0.75"/><rect x="0" y="15" width="4" height="4" rx="0.75"/><rect x="20" y="15" width="4" height="4" rx="0.75"/><rect x="0" y="20" width="4" height="4" rx="0.75"/><rect x="20" y="20" width="4" height="4" rx="0.75"/><rect x="0" y="25" width="4" height="4" rx="0.75"/><rect x="20" y="25" width="4" height="4" rx="0.75"/><rect x="0" y="30" width="4" height="4" rx="0.75"/><rect x="5" y="30" width="4" height="4" rx="0.75"/><rect x="10" y="30" width="4" height="4" rx="0.75"/><rect x="15" y="30" width="4" height="4" rx="0.75"/></g>
+        </svg>
+        <span style="color: var(--text); font-weight: 600">bitmat<span>.ch</span></span>
+      </a>
       <nav>
         <a href="#projects">Projects</a>
         <a href="https://github.com/bitmat-ch">GitHub</a>
@@ -153,10 +177,15 @@
     <section id="projects">
       <div class="wrap">
         <h2>Projects</h2>
-        <div class="empty">
-          <strong>The first projects are on their way.</strong><br>
-          Follow along on <a href="https://github.com/bitmat-ch">GitHub</a> to see them as they land.
-        </div>
+        <article class="project">
+          <h3><a href="https://github.com/bitmat-ch/oxiscan" style="color: var(--text)">oxiscan</a></h3>
+          <p>Fast, self-contained network IP scanner with a native GUI. A single executable for Windows, Linux and macOS, with no installer.</p>
+          <div class="meta">
+            <a href="https://github.com/bitmat-ch/oxiscan">Source</a>
+            <a href="https://github.com/bitmat-ch/oxiscan/releases/latest">Download</a>
+            <span class="tags">Rust · egui · MIT</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -187,10 +216,10 @@
 
   <script>
     (function () {
-      // 6-row pixel glyphs (2-row ascender + 4-row x-height), '1' = lit bit
+      // 6-row pixel glyphs (2-row ascender + 4-row x-height), '1' = lit bit, '2' = the accent i-dot
       var glyphs = {
         b: ["100", "100", "111", "101", "101", "111"],
-        i: ["1", "0", "1", "1", "1", "1"],
+        i: ["2", "0", "1", "1", "1", "1"],
         t: ["010", "010", "111", "010", "010", "011"],
         m: ["00000", "00000", "11110", "10101", "10101", "10101"],
         a: ["000", "000", "011", "101", "101", "011"]
@@ -203,8 +232,8 @@
       word.split("").forEach(function (ch, idx) {
         var g = glyphs[ch];
         for (var r = 0; r < H; r++) {
-          for (var c = 0; c < g[r].length; c++) target[r].push(g[r][c] === "1");
-          if (idx < word.length - 1) target[r].push(false);
+          for (var c = 0; c < g[r].length; c++) target[r].push(Number(g[r][c]));
+          if (idx < word.length - 1) target[r].push(0);
         }
       });
       var cols = target[0].length + pad * 2;
@@ -224,14 +253,15 @@
       }
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      function settle() { cells.forEach(function (c, i) { c.className = lit[i] ? "bit on" : "bit"; }); }
+      function cls(v) { return v === 2 ? "bit dot" : v ? "bit on" : "bit"; }
+      function settle() { cells.forEach(function (c, i) { c.className = cls(lit[i]); }); }
       if (reduce) { settle(); return; }
 
       // Start as noise, then let each bit "match" into place
       cells.forEach(function (c) { if (Math.random() < 0.35) c.className = "bit noise"; });
       cells.forEach(function (c, i) {
         var x = i % cols;
-        setTimeout(function () { c.className = lit[i] ? "bit on" : "bit"; },
+        setTimeout(function () { c.className = cls(lit[i]); },
           250 + x * 45 + Math.random() * 260);
       });
 
