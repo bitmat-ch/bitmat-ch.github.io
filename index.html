@@ -116,8 +116,29 @@
     }
     .project h3 { margin: 0 0 6px; font: 600 20px var(--mono); letter-spacing: -0.01em; }
     .project p { margin: 0 0 14px; color: var(--muted); }
-    .project .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
-    .project .tags { font: 13px var(--mono); color: var(--muted); }
+    .project { display: grid; grid-template-columns: 64px 1fr; gap: 0 20px; align-items: start; }
+    .project-logo { width: 64px; height: 64px; border-radius: 14px; display: block; }
+    .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; }
+    .project-head h3 { margin: 0; }
+    .project .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .tag {
+      font: 12px/1 var(--mono);
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+    .tag.category {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    @media (max-width: 520px) {
+      .project { grid-template-columns: 48px 1fr; gap: 0 14px; padding: 20px; }
+      .project-logo { width: 48px; height: 48px; border-radius: 11px; }
+    }
     .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .link {
       display: block;
@@ -178,12 +199,22 @@
       <div class="wrap">
         <h2>Projects</h2>
         <article class="project">
-          <h3><a href="https://github.com/bitmat-ch/oxiscan" style="color: var(--text)">oxiscan</a></h3>
-          <p>Fast, self-contained network IP scanner with a native GUI. A single executable for Windows, Linux and macOS, with no installer.</p>
-          <div class="meta">
-            <a href="https://github.com/bitmat-ch/oxiscan">Source</a>
-            <a href="https://github.com/bitmat-ch/oxiscan/releases/latest">Download</a>
-            <span class="tags">Rust · egui · MIT</span>
+          <img class="project-logo" src="img/oxiscan.svg" alt="" width="64" height="64">
+          <div>
+            <div class="project-head">
+              <h3><a href="https://github.com/bitmat-ch/oxiscan" style="color: var(--text)">oxiscan</a></h3>
+              <span class="tag category">Tool</span>
+            </div>
+            <p>Fast, self-contained network IP scanner with a native GUI. A single executable for Windows, Linux and macOS, with no installer.</p>
+            <ul class="tags" aria-label="Technologies and license">
+              <li class="tag">Rust</li>
+              <li class="tag">egui</li>
+              <li class="tag">MIT</li>
+            </ul>
+            <div class="meta">
+              <a href="https://github.com/bitmat-ch/oxiscan">Source</a>
+              <a href="https://github.com/bitmat-ch/oxiscan/releases/latest">Download</a>
+            </div>
           </div>
         </article>
       </div>
